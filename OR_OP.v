@@ -1,0 +1,9 @@
+`timescale 1ns / 1ps
+
+module OR_OP(
+    input wire[31:0] A,
+    input wire [31:0] B,
+    output wire [31:0] Y
+    );
+    assign Y= A|B;
+endmodule
