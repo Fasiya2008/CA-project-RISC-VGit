@@ -1,0 +1,27 @@
+   0:	123452b7          	lui	t0,0x12345
+   4:	fffff337          	lui	t1,0xfffff
+   8:	00000397          	auipc	t2,0x0
+   c:	00001417          	auipc	s0,0x1
+  10:	100004b7          	lui	s1,0x10000
+  14:	23448493          	addi	s1,s1,564 # 10000234 <__global_pointer$+0xfffe9c8>
+  18:	ffb00513          	addi	a0,zero,-5
+  1c:	00300593          	addi	a1,zero,3
+  20:	00b54463          	blt	a0,a1,28 <t1>
+  24:	00100a13          	addi	s4,zero,1
+  28:	00100a93          	addi	s5,zero,1
+  2c:	00a5c463          	blt	a1,a0,34 <t2>
+  30:	00100b13          	addi	s6,zero,1
+  34:	00b5c463          	blt	a1,a1,3c <t3>
+  38:	00100b93          	addi	s7,zero,1
+  3c:	00a5d463          	bge	a1,a0,44 <t4>
+  40:	00100c13          	addi	s8,zero,1
+  44:	00b5d463          	bge	a1,a1,4c <t5>
+  48:	00100c93          	addi	s9,zero,1
+  4c:	00b55463          	bge	a0,a1,54 <t6>
+  50:	00100d13          	addi	s10,zero,1
+  54:	00000d93          	addi	s11,zero,0
+  58:	00400e13          	addi	t3,zero,4
+  5c:	001d8d93          	addi	s11,s11,1
+  60:	ffcdcee3          	blt	s11,t3,5c <loop>
+  64:	00b50eb3          	add	t4,a0,a1
+  68:	0000006f          	jal	zero,68 <done>

@@ -1,0 +1,38 @@
+   0:	0f000113          	addi	sp,zero,240
+   4:	20000493          	addi	s1,zero,512
+   8:	30000913          	addi	s2,zero,768
+   c:	40000993          	addi	s3,zero,1024
+  10:	0004a023          	sw	zero,0(s1)
+  14:	00092283          	lw	t0,0(s2)
+  18:	fe028ee3          	beq	t0,zero,14 <idle>
+  1c:	0054a023          	sw	t0,0(s1)
+  20:	00028513          	addi	a0,t0,0
+  24:	008000ef          	jal	ra,2c <countdown>
+  28:	fedff06f          	jal	zero,14 <idle>
+  2c:	ff810113          	addi	sp,sp,-8
+  30:	00112223          	sw	ra,4(sp)
+  34:	00812023          	sw	s0,0(sp)
+  38:	00050413          	addi	s0,a0,0
+  3c:	00040e63          	beq	s0,zero,58 <cd_done>
+  40:	028000ef          	jal	ra,68 <delay>
+  44:	00051863          	bne	a0,zero,54 <cd_reset>
+  48:	fff40413          	addi	s0,s0,-1
+  4c:	0084a023          	sw	s0,0(s1)
+  50:	fedff06f          	jal	zero,3c <cd_loop>
+  54:	0004a023          	sw	zero,0(s1)
+  58:	00012403          	lw	s0,0(sp)
+  5c:	00412083          	lw	ra,4(sp)
+  60:	00810113          	addi	sp,sp,8
+  64:	00008067          	jalr	zero,0(ra)
+  68:	00200293          	addi	t0,zero,2
+  6c:	00300393          	addi	t2,zero,3
+  70:	0009a303          	lw	t1,0(s3)
+  74:	00031e63          	bne	t1,zero,90 <d_pressed>
+  78:	fff38393          	addi	t2,t2,-1
+  7c:	fe039ae3          	bne	t2,zero,70 <d_inner>
+  80:	fff28293          	addi	t0,t0,-1
+  84:	fe0294e3          	bne	t0,zero,6c <d_outer>
+  88:	00000513          	addi	a0,zero,0
+  8c:	00008067          	jalr	zero,0(ra)
+  90:	00100513          	addi	a0,zero,1
+  94:	00008067          	jalr	zero,0(ra)

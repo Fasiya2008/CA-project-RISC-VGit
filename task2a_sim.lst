@@ -1,0 +1,48 @@
+   0:	10000113          	addi	sp,zero,256
+   4:	100004b7          	lui	s1,0x10000
+   8:	30048913          	addi	s2,s1,768 # 10000300 <__global_pointer$+0xfffea40>
+   c:	40048993          	addi	s3,s1,1024
+  10:	20048493          	addi	s1,s1,512
+  14:	000012b7          	lui	t0,0x1
+  18:	0054a023          	sw	t0,0(s1)
+  1c:	088000ef          	jal	ra,a4 <delay>
+  20:	00000297          	auipc	t0,0x0
+  24:	0054a023          	sw	t0,0(s1)
+  28:	07c000ef          	jal	ra,a4 <delay>
+  2c:	0004a023          	sw	zero,0(s1)
+  30:	00092a03          	lw	s4,0(s2)
+  34:	fe0a0ee3          	beq	s4,zero,30 <read_n>
+  38:	01900293          	addi	t0,zero,25
+  3c:	005a4463          	blt	s4,t0,44 <n_ok>
+  40:	01900a13          	addi	s4,zero,25
+  44:	00000a93          	addi	s5,zero,0
+  48:	00000b13          	addi	s6,zero,0
+  4c:	00100b93          	addi	s7,zero,1
+  50:	034ad063          	bge	s5,s4,70 <fib_done>
+  54:	000b0513          	addi	a0,s6,0
+  58:	024000ef          	jal	ra,7c <show>
+  5c:	017b02b3          	add	t0,s6,s7
+  60:	000b8b13          	addi	s6,s7,0
+  64:	00028b93          	addi	s7,t0,0 # 20 <pc_test>
+  68:	001a8a93          	addi	s5,s5,1
+  6c:	fe5ff06f          	jal	zero,50 <fib_loop>
+  70:	0009a303          	lw	t1,0(s3)
+  74:	fe030ee3          	beq	t1,zero,70 <fib_done>
+  78:	fb5ff06f          	jal	zero,2c <restart>
+  7c:	ff810113          	addi	sp,sp,-8
+  80:	00112223          	sw	ra,4(sp)
+  84:	00812023          	sw	s0,0(sp)
+  88:	00050413          	addi	s0,a0,0
+  8c:	0084a023          	sw	s0,0(s1)
+  90:	014000ef          	jal	ra,a4 <delay>
+  94:	00012403          	lw	s0,0(sp)
+  98:	00412083          	lw	ra,4(sp)
+  9c:	00810113          	addi	sp,sp,8
+  a0:	00008067          	jalr	zero,0(ra)
+  a4:	00200293          	addi	t0,zero,2
+  a8:	00200393          	addi	t2,zero,2
+  ac:	fff38393          	addi	t2,t2,-1
+  b0:	fe039ee3          	bne	t2,zero,ac <d_inner>
+  b4:	fff28293          	addi	t0,t0,-1
+  b8:	fe0298e3          	bne	t0,zero,a8 <d_outer>
+  bc:	00008067          	jalr	zero,0(ra)
